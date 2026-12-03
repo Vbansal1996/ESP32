@@ -1,4 +1,9 @@
 idf_component_register(
-    SRCS "src/main.c"
-    INCLUDE_DIRS "."
+                        SRCS            "main.c"
+                                        "config_handler.c"
+                                        
+                        INCLUDE_DIRS    "."
+                                        "../peripherals"
+                                        "../sensors"
+                                        "../middleware"
 )

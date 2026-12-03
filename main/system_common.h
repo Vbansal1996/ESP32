@@ -1,0 +1,58 @@
+/**
+ * @file system_common.h
+ * @author Vaibhav Bansal
+ * @brief This file contains the MACROS which are used across the project
+ * @version 0.1
+ * @date 2026-12-03
+ * 
+ * @copyright Copyright (c) 2026
+ * 
+ */
+
+#define VERSION     "0.1"
+
+typedef enum 
+{
+    SYSTEM_OK,
+    SYSTEM_STORAGE_ERROR,
+    SYSTEM_ADC_ERROR,
+    SYSTEM_I2C1_ERROR,
+    SYSTEM_I2C2_ERROR,
+    SYSTEM_UART_ERROR,
+    SYSTEM_MOTION_SENSOR_ERROR,
+    SYSTEM_PPG_SENSOR_ERROR,
+    SYSTEM_BATTERY_CHARGING_ERROR,
+    SYSTEM_IDLE,
+    SYSTEM_SLEEP
+} system_status_t;
+
+typedef enum
+{
+    USER_RUNNING,
+    USER_WALKING,
+    USER_SLEEPING,
+    USER_FREEFALL,
+    USER_IDLE,
+    USER_HR_HIGH,
+    USER_HR_LOW
+}user_mode_t;
+
+#define CONFIG_FILE_NAME        "watchConfig.json"
+#define CONFIG_FILE_SIZE        512
+#define MAX_FILE_STORE          20U
+#define MAX_FILE_SIZE           10U * 1024U
+#define BATTERY_LEVEL_MVOLT     3300
+
+/* System Default Parameters */
+#define DEFAULT_PPG_SENSOR_DATA_CAPTURE_INTERVAL_MSEC  1000
+#define DEFAULT_MOTION_SENSOR_DATA_CAPTURE_INTERVAL_MSEC  1000
+#define DEFAULT_MAX_HR_THRESHOLD  180
+#define DEFAULT_MIN_HR_THRESHOLD  40
+#define DEFAULT_MAX_SPO2_THRESHOLD  100
+#define DEFAULT_MIN_SPO2_THRESHOLD  90
+#define DEFAULT_MAX_TEMPERATURE_THRESHOLD_DEGREE_C  40
+#define DEFAULT_MIN_TEMPERATURE_THRESHOLD_DEGREE_C  20
+#define DEFAULT_BATTERY_LOW_THRESHOLD  20
+#define DEFAULT_BATTERY_CRITICAL_THRESHOLD  10
+#define DEFAULT_BATTERY_FULL_THRESHOLD  100
+#define DEFAULT_CONNECTED_BATTERY_MAH  3600
