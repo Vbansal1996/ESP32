@@ -1,4 +1,6 @@
 idf_component_register(
                         SRCS            "health_manager.c"
-                        INCLUDES_DIRS   "."
+                        INCLUDE_DIRS    "."
+                        REQUIRES        main
+                                        ppg_sensor
 )

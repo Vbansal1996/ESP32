@@ -10,6 +10,8 @@
  */
 
 #include "motion_sensor.h"
+#include "i2c1.h"
+#include "motion_sensor_config.h"
 
 /** @brief Initialize the motion sensor configuration
  *  @return ESP_OK if successful, otherwise an error code
@@ -17,6 +19,8 @@
 esp_err_t Sensor_MotionSenor_ConfigInit(void)
 {
     esp_err_t ret = ESP_OK;
+    uint8_t *addresslist = malloc(sizeof(uint8_t) * 100);
+    Peripherals_i2c1_write()
     return ret;
 }
 

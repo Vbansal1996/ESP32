@@ -10,6 +10,7 @@
  */
 
 #include "ppg_sensor.h"
+#include "ppg_sensor_config.h"
 
 /**
  * @brief API to initialize the PPG sensor configuration

@@ -35,9 +35,6 @@ esp_err_t Middleware_StopBatteryManagementService(void);
  * @param BatteryPer : Calculated Battery Percentage
  * @param BatteryStatus : Current Battery Status
  */
-void Middleware_GetBatteryStatus(float BatteryVolt_mv, float BatteryPer, uint8_t BatteryStatus);
-
-
-
+void Middleware_GetBatteryStatus(float *BatteryVolt_mv, float *BatteryPer, uint8_t *BatteryStatus);
 
 #endif

@@ -16,7 +16,6 @@
 #include <freertos/task.h>
 #include "system_common.h"
 #include "driver/gpio.h"
-#include "freertos/queue.h"
 
 #define CHARGING_INDICATION_PIN     GPIO_NUM_4
 #define GPIO_PIN_SELECT             (1ULL << CHARGING_INDICATION_PIN)

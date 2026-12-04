@@ -26,17 +26,6 @@ typedef enum
     SYSTEM_SLEEP
 } system_status_t;
 
-typedef enum
-{
-    USER_RUNNING,
-    USER_WALKING,
-    USER_SLEEPING,
-    USER_FREEFALL,
-    USER_IDLE,
-    USER_HR_HIGH,
-    USER_HR_LOW
-}user_mode_t;
-
 #define CONFIG_FILE_NAME        "watchConfig.json"
 #define CONFIG_FILE_SIZE        512
 #define MAX_FILE_STORE          20U

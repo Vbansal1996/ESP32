@@ -5,6 +5,7 @@
 #include "system_common.h"
 #include "config_handler.h"
 
+#include "adc/adc.h"
 #include "i2c1/i2c1.h"
 #include "i2c2/i2c2.h"
 #include "uart/uart.h"
