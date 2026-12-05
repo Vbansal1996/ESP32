@@ -25,9 +25,9 @@ typedef enum
 }health_config_t;
 
 health_config_t health_config;
-uint16_t UserHeartRate = 0, UserSpo2Value = 0;
+uint8_t UserHeartRate = 0, UserSpo2Value = 0;
 
-static void CheckHeartRate(uint16_t heartRate)
+static void CheckHeartRate(uint8_t heartRate)
 {
     if(heartRate <= g_system_config.Min_HR_Threshold)
     {
@@ -48,7 +48,7 @@ static void CheckHeartRate(uint16_t heartRate)
     }
 }
 
-static void CheckSpO2Level(uint16_t spo2)
+static void CheckSpO2Level(uint8_t spo2)
 {
     if(spo2 <= g_system_config.Min_SpO2_Threshold)
     {
@@ -72,12 +72,10 @@ static void CheckSpO2Level(uint16_t spo2)
 /**
  * @brief API used to start health monitoring services
  * 
- * @param pvParameters : 
- * @return esp_err_t : ESP_OK is success, else error code
+ * @param pvParameters : Pointer to parameters
  */
-esp_err_t Middleware_StartHealthMonitoringServices(void* pvParameters)
+void Middleware_StartHealthMonitoringServices(void* pvParameters)
 {
-    esp_err_t ret = ESP_OK;
     while(true)
     {
         if((Sensor_GetHR_Data(&UserHeartRate) != ESP_OK) || (Sensor_GetSPO2_Data(&UserSpo2Value) != ESP_OK))
@@ -94,7 +92,6 @@ esp_err_t Middleware_StartHealthMonitoringServices(void* pvParameters)
 
         vTaskDelay(g_system_config.PPG_Sensor_DataCaptureInterval_MSec/portTICK_PERIOD_MS);
     }
-    return ret;
 }
 
 /**
@@ -115,7 +112,7 @@ esp_err_t Middleware_StopHealthMonitoringServices(void)
  * @param SpO2 
  * @param healthStatus 
  */
-void Middleware_GetHealthStatus(uint32_t *HeartRate, uint32_t *SpO2, uint8_t *healthStatus)
+void Middleware_GetHealthStatus(uint8_t *HeartRate, uint8_t *SpO2, uint8_t *healthStatus)
 {
     *healthStatus = health_config;
     *HeartRate = UserHeartRate;

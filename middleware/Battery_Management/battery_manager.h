@@ -16,10 +16,9 @@
 
 /**
  * @brief API to start BMS Service
- * 
- * @return esp_err_t : ESP_OK is success, else error code
+ * @param pvParameters : Pointer to parameters
  */
-esp_err_t Middleware_StartBatteryManagementService(void *pvParameters);
+void Middleware_StartBatteryManagementService(void *pvParameters);
 
 /**
  * @brief API to stop BMS Service

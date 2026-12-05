@@ -32,15 +32,12 @@ user_mode_t activityState = USER_IDLE;
 /**
  * @brief API to Start Motion Sensor Related activity management task
  * 
- * @param pvParameters 
- * @return esp_err_t : ESP_OK is success, else error code
+ * @param pvParameters
  */
-esp_err_t Middleware_StartMotionSensorTask(void *pvParameters)
+void Middleware_StartMotionSensorTask(void *pvParameters)
 {
-    esp_err_t ret = ESP_OK;
     int16_t prev_acc_x = 0, prev_acc_y = 0, prev_acc_z = 0, prev_diff_x = 0, prev_diff_y = 0, prev_diff_z = 0;
 
-    
     while(true)
     {
         int16_t acc_x, acc_y, acc_z, gyro_x, gyro_y, gyro_z = 0;
@@ -91,7 +88,6 @@ esp_err_t Middleware_StartMotionSensorTask(void *pvParameters)
         prev_diff_z = diffz;
         vTaskDelay(50/portTICK_PERIOD_MS);
     }
-    return ret;
 }
 
 /**

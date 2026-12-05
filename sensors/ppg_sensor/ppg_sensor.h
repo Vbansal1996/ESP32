@@ -35,7 +35,7 @@ esp_err_t Sensor_PPGSensor_Deinit(void);
  * @param hr_data Pointer to store the heart rate data
  * @return esp_err_t ESP_OK if successful, otherwise an error code
  */
-esp_err_t Sensor_GetHR_Data(uint16_t *hr_data);
+esp_err_t Sensor_GetHR_Data(uint8_t *hr_data);
 
 /**
  * @brief API to get the SPO2 data from the PPG sensor
@@ -43,6 +43,6 @@ esp_err_t Sensor_GetHR_Data(uint16_t *hr_data);
  * @param spo2_data Pointer to store the SPO2 data
  * @return esp_err_t ESP_OK if successful, otherwise an error code
  */
-esp_err_t Sensor_GetSPO2_Data(uint16_t *spo2_data);
+esp_err_t Sensor_GetSPO2_Data(uint8_t *spo2_data);
 
 #endif

@@ -19,9 +19,8 @@
  * @brief API to Start Motion Sensor Related activity management task
  * 
  * @param pvParameters 
- * @return esp_err_t : ESP_OK is success, else error code
  */
-esp_err_t Middleware_StartMotionSensorTask(void *pvParameters);
+void Middleware_StartMotionSensorTask(void *pvParameters);
 
 /**
  * @brief API to stop Motion Sensor Related Activity Management Task

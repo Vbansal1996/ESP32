@@ -66,12 +66,10 @@ static void Battery_Manager_UpdateBatteryStatus(float percentage)
 
 /**
  * @brief API to start BMS Service
- * 
- * @return esp_err_t : ESP_OK is success, else error code
+ * @param pvParameters : Pointer to parameters
  */
-esp_err_t Middleware_StartBatteryManagementService(void *pvParameters)
+void Middleware_StartBatteryManagementService(void *pvParameters)
 {
-    esp_err_t ret = ESP_OK;
 
     gpio_config_t io_conf = {};
     io_conf.intr_type = GPIO_INTR_DISABLE;
@@ -79,7 +77,7 @@ esp_err_t Middleware_StartBatteryManagementService(void *pvParameters)
     io_conf.mode = GPIO_MODE_INPUT;
     io_conf.pull_up_en = 1;
 
-    ret = gpio_config(&io_conf);
+    gpio_config(&io_conf);
 
     while(true)
     {
@@ -107,8 +105,6 @@ esp_err_t Middleware_StartBatteryManagementService(void *pvParameters)
 
         vTaskDelay(50/portTICK_PERIOD_MS);
     }
-
-    return ret;
 }
 
 /**

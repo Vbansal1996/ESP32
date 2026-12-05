@@ -4,6 +4,7 @@
 #include "esp_log.h"
 #include "system_common.h"
 #include "config_handler.h"
+#include "nvs_flash.h"
 
 #include "adc/adc.h"
 #include "i2c1/i2c1.h"
@@ -13,6 +14,10 @@
 #include "motion_sensor/motion_sensor.h"
 #include "ppg_sensor/ppg_sensor.h"
 
+#include "bleData_Transfer/ble_peripheral.h"
+#include "Battery_Management/battery_manager.h"
+#include "HeartRateSensorHandler/health_manager.h"
+#include "motionSensor_Handler/motion_handler.h"
 #include "storage/storage.h"
 
 static const char *TAG = "SMART WATCH INTERFACE";
@@ -21,6 +26,17 @@ system_status_t curr_system_state = SYSTEM_OK;
 void app_main(void)
 {
     ESP_LOGI(TAG, "SMART WATCH INTERFACE %s", VERSION);
+
+    esp_err_t ret = nvs_flash_init();
+
+    if (ret == ESP_ERR_NVS_NO_FREE_PAGES ||
+        ret == ESP_ERR_NVS_NEW_VERSION_FOUND)
+    {
+        ESP_ERROR_CHECK(nvs_flash_erase());
+        ret = nvs_flash_init();
+    }
+
+    ESP_ERROR_CHECK(ret);
 
     /* Init Storage Module */
     if(Middleware_storage_init() != ESP_OK)
@@ -64,10 +80,15 @@ void app_main(void)
     }
 
     /* Init Middleware Services */
-
+    Middleware_BLEPeripheral_Init();
+    
+    xTaskCreate(Middleware_StartBatteryManagementService, "Battery Management Init", 4096, NULL,2, NULL);
+    xTaskCreate(Middleware_StartHealthMonitoringServices, "Health Monitoring Init", 4096, NULL, 1, NULL);
+    xTaskCreate(Middleware_StartMotionSensorTask, "Motion Sensor Init", 4096, NULL, 3, NULL);
+    xTaskCreate(Middleware_BLEPeripheral_SmartwatchSensor_Task, "BLE Peripheral Init", 4096, NULL, 1, NULL);
+   
     while (1) 
     {
-        ESP_LOGI(TAG, "Running...");
         vTaskDelay(pdMS_TO_TICKS(1000));
     }
 }

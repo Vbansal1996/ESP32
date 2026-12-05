@@ -11,6 +11,7 @@ set(EXTRA_COMPONENT_DIRS "${CMAKE_CURRENT_LIST_DIR}/peripherals/i2c1"
                          "${CMAKE_CURRENT_LIST_DIR}/middleware/Battery_Management"
                          "${CMAKE_CURRENT_LIST_DIR}/middleware/HeartRateSensorHandler"
                          "${CMAKE_CURRENT_LIST_DIR}/middleware/motionSensor_Handler"
+                         "${CMAKE_CURRENT_LIST_DIR}/middleware/bleData_Transfer"
                          )
 
                         

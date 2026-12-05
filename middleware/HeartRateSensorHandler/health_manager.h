@@ -18,10 +18,9 @@
 /**
  * @brief API used to start health monitoring services
  * 
- * @param pvParameters : 
- * @return esp_err_t : ESP_OK is success, else error code
+ * @param pvParameters : Pointer to parameters
  */
-esp_err_t Middleware_StartHealthMonitoringServices(void* pvParameters);
+void Middleware_StartHealthMonitoringServices(void* pvParameters);
 
 /**
  * @brief API used to stop health monitoring services
@@ -37,6 +36,6 @@ esp_err_t Middleware_StopHealthMonitoringServices(void);
  * @param SpO2 
  * @param healthStatus 
  */
-void Middleware_GetHealthStatus(uint32_t *HeartRate, uint32_t *SpO2, uint8_t *healthStatus);
+void Middleware_GetHealthStatus(uint8_t *HeartRate, uint8_t *SpO2, uint8_t *healthStatus);
 
 #endif
